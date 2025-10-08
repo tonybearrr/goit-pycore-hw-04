@@ -14,18 +14,16 @@ def main():
     if not directory.is_dir():
         print(f"{Fore.RED} [ERROR]: {Style.RESET_ALL}The path {path} is not a valid directory.")
         return
+    print(f"📁 {Fore.BLUE}{directory.name}/{Style.RESET_ALL}")
     print_tree(directory)
 
-def print_tree(directory, space=""):
-    folder_name = directory.name
-    prefix = " " * 4
-    print(f"{space}📁 {Fore.BLUE}{folder_name}/{Style.RESET_ALL}")
-
+def print_tree(directory, space = ""):
     for item in directory.iterdir():
         if item.is_dir():
-            print_tree(item, prefix)
+            print(f"{space}    📁 {Fore.BLUE}{item.name}/{Style.RESET_ALL}")
+            print_tree(item, space + "    ")
         else:
-            print(f"{space}{prefix}📄 {Fore.GREEN}{item.name}{Style.RESET_ALL}")
- 
+            print(f"{space}    📄 {Fore.GREEN}{item.name}{Style.RESET_ALL}")
+
 if __name__ == "__main__":
     main()
